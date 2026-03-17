@@ -8,6 +8,7 @@
     {id: 1, desc: 'Deploy contador Vue', status: 'concluida'}
   ])
 
+  
   let tarefasFiltradas = computed(() => {
     if(filtro.value.trim().length > 0){
       return tarefas.value.filter(item => item.desc.includes(filtro.value));
