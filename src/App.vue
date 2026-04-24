@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import ListaChild from './components/ListaChild.vue'
 
 let filtro = ref('')
 let editar = ref(-1)
@@ -89,7 +90,9 @@ function editarTarefa(id){
           @input="novaTarefa.length < 5 ? aviso = true : aviso = false">
         <button @click="addTarefa">Add</button>
       </p>
-      
+      <ListaChild v-for="tarefa in tarefas" :desc="tarefa.desc" :status="tarefa.status">
+
+      </ListaChild>
       <li v-for="item in tarefasFiltradas" :key="item.id" >
         
         <span @click="marcarConcluida(item.id)"
@@ -132,8 +135,4 @@ div.container p.filtrar{
   text-align: center;
   padding-top: 20px;
 }
-
-
-
-
 </style>
